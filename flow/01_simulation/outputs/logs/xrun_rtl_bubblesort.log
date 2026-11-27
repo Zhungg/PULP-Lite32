@@ -1,0 +1,389 @@
+xrun(64): 23.09-s007: (c) Copyright 1995-2024 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	23.09-s007: Started on Nov 26, 2026 at 16:29:40 +07
+xrun
+	-f ../scripts/xrun_options.rtl
+		-sv
+		-v93
+		-debug
+		-gui
+		-delay_trigger
+		-timescale 1ns/1ps
+		+bus_conflict_off
+		-define RTL
+		-f ../sourcecode/tb/tb_riscv_rtl_src_list.txt
+			-f ../libraries/libraries.nangate45.f
+				-v /stdcells.v
+			../libraries/fakepad45/fakepad45.v
+			+incdir+../sourcecode/rtl/riscv-master/include/
+			../sourcecode/rtl/riscv-master/include/riscv_defines.sv
+			../sourcecode/rtl/riscv-master/alu_div.sv
+			../sourcecode/rtl/riscv-master/alu.sv
+			../sourcecode/rtl/soc/components/cluster_clock_gating.sv
+			../sourcecode/rtl/riscv-master/compressed_decoder.sv
+			../sourcecode/rtl/riscv-master/controller.sv
+			../sourcecode/rtl/riscv-master/cs_registers.sv
+			../sourcecode/rtl/riscv-master/debug_unit.sv
+			../sourcecode/rtl/riscv-master/decoder.sv
+			../sourcecode/rtl/riscv-master/exc_controller.sv
+			../sourcecode/rtl/riscv-master/ex_stage.sv
+			../sourcecode/rtl/riscv-master/hwloop_controller.sv
+			../sourcecode/rtl/riscv-master/hwloop_regs.sv
+			../sourcecode/rtl/riscv-master/id_stage.sv
+			../sourcecode/rtl/riscv-master/if_stage.sv
+			../sourcecode/rtl/riscv-master/load_store_unit.sv
+			../sourcecode/rtl/riscv-master/mult.sv
+			../sourcecode/rtl/riscv-master/prefetch_buffer.sv
+			../sourcecode/rtl/riscv-master/prefetch_L0_buffer.sv
+			../sourcecode/rtl/riscv-master/register_file_ff.sv
+			../sourcecode/rtl/riscv-master/riscv_core.sv
+			../sourcecode/rtl/riscv-master/include/riscv_tracer_defines.sv
+			../sourcecode/rtl/riscv-master/riscv_tracer.sv
+			../sourcecode/rtl/soc/sp_ram_m8_be_simple.sv
+			../sourcecode/rtl/soc/sp_ram_m16_be_simple.sv
+			../sourcecode/rtl/soc/sp_ram_m32_be_simple.sv
+			../sourcecode/rtl/soc/sram_sp_16384x32_m16_be_simple.v
+			../sourcecode/rtl/soc/sram_sp_wraps.v
+			../sourcecode/rtl/soc/lp_riscv.v
+			../sourcecode/rtl/soc/ioring.v
+			../sourcecode/rtl/soc/lp_riscv_top.v
+			../sourcecode/tb/tb_lp_riscv_mem_pkg.v
+			+MEMLOAD=PRELOAD
+			../sourcecode/tb/tb_lp_riscv.v
+		-input ../scripts/simulation.tcl
+
+   User defined plus("+") options:
+	+bus_conflict_off
+	+MEMLOAD=PRELOAD
+
+xmvlog: *W,LIBNOF: Library file or directory "/stdcells.v" does not exist.
+file: ../libraries/fakepad45/fakepad45.v
+	module worklib.FKPAD_IN:v
+		errors: 0, warnings: 0
+	module worklib.FKPAD_OUT:v
+		errors: 0, warnings: 0
+	module worklib.FKPAD_VDD:v
+		errors: 0, warnings: 0
+	module worklib.FKPAD_GND:v
+		errors: 0, warnings: 0
+	module worklib.FKPAD_VDDIO:v
+		errors: 0, warnings: 0
+	module worklib.FKPAD_CORNER:v
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/include/riscv_defines.sv
+	package worklib.riscv_defines:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/alu_div.sv
+	module worklib.riscv_alu_div:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/alu.sv
+	module worklib.riscv_alu:sv
+		errors: 0, warnings: 0
+	module worklib.alu_ff:sv
+		errors: 0, warnings: 0
+	module worklib.alu_popcnt:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/components/cluster_clock_gating.sv
+	module worklib.cluster_clock_gating:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/compressed_decoder.sv
+	module worklib.riscv_compressed_decoder:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/controller.sv
+	module worklib.riscv_controller:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/cs_registers.sv
+	module worklib.riscv_cs_registers:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/debug_unit.sv
+	module worklib.riscv_debug_unit:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/decoder.sv
+	module worklib.riscv_decoder:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/exc_controller.sv
+	module worklib.riscv_exc_controller:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/ex_stage.sv
+	module worklib.riscv_ex_stage:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/hwloop_controller.sv
+	module worklib.riscv_hwloop_controller:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/hwloop_regs.sv
+	module worklib.riscv_hwloop_regs:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/id_stage.sv
+	module worklib.riscv_id_stage:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/if_stage.sv
+	module worklib.riscv_if_stage:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/load_store_unit.sv
+	module worklib.riscv_load_store_unit:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/mult.sv
+	module worklib.riscv_mult:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/prefetch_buffer.sv
+	module worklib.riscv_fetch_fifo:sv
+		errors: 0, warnings: 0
+	module worklib.riscv_prefetch_buffer:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/prefetch_L0_buffer.sv
+	module worklib.riscv_prefetch_L0_buffer:sv
+		errors: 0, warnings: 0
+	module worklib.prefetch_L0_buffer_L0:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/register_file_ff.sv
+	module worklib.riscv_register_file:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/riscv_core.sv
+	module worklib.riscv_core:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/include/riscv_tracer_defines.sv
+	package worklib.riscv_tracer_defines:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/riscv-master/riscv_tracer.sv
+	module worklib.riscv_tracer:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/sp_ram_m8_be_simple.sv
+	module worklib.sp_ram_m8:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/sp_ram_m16_be_simple.sv
+	module worklib.sp_ram_m16:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/sp_ram_m32_be_simple.sv
+	module worklib.sp_ram_m32:sv
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/sram_sp_16384x32_m16_be_simple.v
+	module worklib.sram_sp_16384x32_m16_be_wrap:v
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/sram_sp_wraps.v
+	module worklib.sram_sp_instr_wrap:v
+		errors: 0, warnings: 0
+	module worklib.sram_sp_data_wrap:v
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/lp_riscv.v
+	module worklib.lp_riscv:v
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/ioring.v
+	module worklib.ioring:v
+		errors: 0, warnings: 0
+file: ../sourcecode/rtl/soc/lp_riscv_top.v
+	module worklib.lp_riscv_top:v
+		errors: 0, warnings: 0
+file: ../sourcecode/tb/tb_lp_riscv.v
+	module worklib.tb_lp_riscv:v
+		errors: 0, warnings: 0
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		riscv_defines
+		riscv_tracer_defines
+		$unit_0x702b7f42
+		sp_ram_m8
+		sp_ram_m32
+		tb_lp_riscv
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.sram_sp_data_wrap:v <0x58f148b6>
+			streams:   3, words:   404
+		worklib.sram_sp_instr_wrap:v <0x550eaf4c>
+			streams:   3, words:   412
+		worklib.riscv_debug_unit:sv <0x2ac3f2c5>
+			streams:  31, words: 33820
+		worklib.riscv_load_store_unit:sv <0x4d51c67c>
+			streams:  37, words: 27938
+		worklib.riscv_mult:sv <0x4b558e54>
+			streams:  46, words: 46651
+		worklib.riscv_exc_controller:sv <0x2d28ebf1>
+			streams:  13, words: 12537
+		worklib.riscv_decoder:sv <0x1d83233a>
+			streams:  11, words: 81082
+		worklib.riscv_fetch_fifo:sv <0x70e621ab>
+			streams:  25, words: 19518
+		worklib.riscv_prefetch_buffer:sv <0x0e6ceba3>
+			streams:  18, words: 18815
+		worklib.riscv_if_stage:sv <0x55bfb5cf>
+			streams:  46, words: 24715
+		worklib.cluster_clock_gating:sv <0x6dd4821c>
+			streams:   3, words:   846
+		worklib.lp_riscv:v <0x71886ca0>
+			streams:  22, words:  9353
+		worklib.FKPAD_OUT:v <0x6aef267a>
+			streams:   0, words:     0
+		worklib.FKPAD_IN:v <0x37d35964>
+			streams:   0, words:     0
+		worklib.FKPAD_IN:v <0x51d769ae>
+			streams:   0, words:     0
+		worklib.ioring:v <0x50a64e68>
+			streams:   1, words:   434
+		worklib.tb_lp_riscv:v <0x2c27d81d>
+			streams:   6, words:  9403
+		worklib.riscv_tracer:sv <0x21179603>
+			streams:  38, words: 141460
+		worklib.sp_ram_m8:sv <0x1a5cc9a4>
+			streams:   8, words:  3513
+		worklib.sp_ram_m32:sv <0x682e896c>
+			streams:   8, words:  3513
+		worklib.riscv_hwloop_controller:sv <0x7b2ada17>
+			streams:   3, words:  3590
+		worklib.riscv_register_file:sv <0x52efccac>
+			streams:  10, words:  7261
+		worklib.riscv_hwloop_regs:sv <0x07197bc1>
+			streams:  17, words: 13120
+		worklib.alu_popcnt:sv <0x3124df08>
+			streams:   5, words:  2440
+		worklib.alu_ff:sv <0x2e0b9a0e>
+			streams:  13, words: 13861
+		worklib.riscv_alu_div:sv <0x0e427e11>
+			streams:  23, words: 17618
+		worklib.riscv_alu:sv <0x759ced3f>
+			streams:  75, words: 93960
+		worklib.riscv_cs_registers:sv <0x0365208b>
+			streams:  34, words: 73450
+		worklib.riscv_core:sv <0x72349d70>
+			streams: 286, words: 93990
+		worklib.riscv_ex_stage:sv <0x4cc53904>
+			streams:  18, words:  6448
+		worklib.riscv_id_stage:sv <0x198e2895>
+			streams: 199, words: 87434
+		worklib.sram_sp_16384x32_m16_be_wrap:v <0x393ddcd7>
+			streams:  20, words: 23216
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                     Instances  Unique
+		Modules:                    90      41
+		Verilog packages:            2       2
+		Resolved nets:               2       1
+		Registers:                 960    1034
+		Scalar wires:              788       -
+		Expanded wires:             70       3
+		Vectored wires:            636       -
+		Named events:                7      10
+		Always blocks:             178     162
+		Initial blocks:             23      26
+		Final blocks:                1       1
+		Cont. assignments:         523     365
+		Pseudo assignments:        450       -
+		Assertions:                 17      20
+		Compilation units:           1       1
+		SV Class declarations:       1       1
+		SV Class specializations:    1       1
+		Process Clocks:             82      16
+		Simulation timescale:      1ps
+	Writing initial simulation snapshot: worklib.sp_ram_m8:sv
+xmsim: *W,NOMTDGUI: Multi-Threaded Dumping is disabled for interactive debug mode.
+
+-------------------------------------
+Relinquished control to SimVision...
+xcelium> 
+xcelium> source /opt/eda/cadence/XCELUMMAIN2309/tools/xcelium/files/xmsimrc
+xcelium> set design(TOPLEVEL) "lp_riscv_top"
+lp_riscv_top
+xcelium> set debug_file "debug.xrun.txt"
+debug.xrun.txt
+xcelium> 
+xcelium> # Read in the project definitions/variables
+xcelium> source ../scripts/procedures.tcl
+xcelium> source ../inputs/$design(TOPLEVEL).defines
+xcelium> 
+xcelium> # Open a waveform and add the relevant signals to the waveform
+xcelium> database -open -shm -into waves.shm waves -default -event
+Created default SHM database waves
+xcelium> # probe -create tb_lp_riscv  -depth all -tasks -functions -uvm -packed 16k -unpacked 64k -all -dynamic -memories -database waves
+xcelium> probe -create -database waves tb_lp_riscv -all -memories -dynamic -depth all -tasks -functions -uvm
+Created probe 1
+xcelium> 
+xcelium> set w [simvision waveform new]
+xcelium> 
+xcelium> simvision scope set $design(tb_name)
+xcelium> #simvision waveform add -signals *
+xcelium> 
+xcelium> array unset createdGroup
+xcelium> array set createdGroup {}
+xcelium> set id [simvision waveform add -signals [subst  {
+>         {[format {tb_lp_riscv.PAD_CLK}]}
+>         } ]]
+xcelium> set id [simvision waveform add -signals [subst  {
+>         {[format {tb_lp_riscv.PAD_DONE_FLAG}]}
+>         } ]]
+xcelium> set id [simvision waveform add -signals [subst  {
+>         {[format {tb_lp_riscv.PAD_RST_N}]}
+>         } ]]
+xcelium> set id [simvision waveform add -signals [subst  {
+>         {[format {tb_lp_riscv.dut.lp_riscv.instr_addr_o[31:0]}]}
+>         } ]]
+xcelium> set id [simvision waveform add -signals [subst  {
+>         {[format {tb_lp_riscv.dut.lp_riscv.instr_rdata_i[31:0]}]}
+>         } ]]
+xcelium> set id [simvision waveform add -signals [subst  {
+>         {[format {tb_lp_riscv.dut.lp_riscv.data_addr_o[31:0]}]}
+>         } ]]
+xcelium> set id [simvision waveform add -signals [subst  {
+>         {[format {tb_lp_riscv.dut.lp_riscv.data_rdata_i[31:0]}]}
+>         } ]]
+xcelium> simvision waveform format $id -radix %d
+xcelium> 
+xcelium> 
+xcelium> 
+xcelium> 
+xcelium> 
+xcelium> simvision window geometry Console 1336x500+10+700 
+xcelium> simvision window geometry "Design Browser 1" 1336x500+10+700
+xcelium> simvision window geometry "Waveform 1" 1336x400+10+25
+xcelium> simvision waveform xview limits 0 2000000ps
+xcelium> 
+xcelium> run
+Using MEMLOAD method: PRELOAD
+
+
+Preloading memory
+Preloading instruction memory from ../sourcecode/tb/slm_files/l2_stim.slm
+Preloading data memory from ../sourcecode/tb/slm_files/tcdm_bank0.slm
+
+
+pre-sorted Vector
+
+mem[h00000800] = 1234567890
+mem[h00000801] = 1537947638
+mem[h00000802] =  169828691
+mem[h00000803] = 3457865947
+mem[h00000804] = 4219885877
+mem[h00000805] = 1347386847
+mem[h00000806] = 2423626847
+mem[h00000807] = 4233660215
+mem[h00000808] = 3536671972
+mem[h00000809] = 1250551251
+
+
+[TRACER] Output filename is: trace_core_00_0.log
+
+
+post-sorted Vector
+
+mem[h00000800] =  169828691
+mem[h00000801] = 1234567890
+mem[h00000802] = 1250551251
+mem[h00000803] = 1347386847
+mem[h00000804] = 1537947638
+mem[h00000805] = 2423626847
+mem[h00000806] = 3457865947
+mem[h00000807] = 3536671972
+mem[h00000808] = 4219885877
+mem[h00000809] = 4233660215
+
+
+
+Look, Ma! The numbers are sorted!
+Simulation complete via $finish(1) at time 22150 NS + 5
+../sourcecode/tb/tb_lp_riscv.v:183        $finish() ;
+xcelium> 
+xcelium> ^C
+xcelium> exit
+...Regained control from SimVision
+-------------------------------------
+TOOL:	xrun(64)	23.09-s007: Exiting on Nov 26, 2026 at 16:30:11 +07  (total: 00:00:31)

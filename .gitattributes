@@ -1,0 +1,23 @@
+# Normalize line endings for HDL and EDA text sources
+*.v    text
+*.sv   text
+*.vg   text
+*.upf  text
+*.sdc  text
+*.tcl  text
+*.py   text
+*.sh   text eol=lf
+*.md   text
+
+# Binary artifacts: no diff or merge attempts
+*.gds  binary
+*.gz   binary
+*.spef binary
+*.png  binary
+*.jpg  binary
+
+# To keep the repository lean, track the large artifacts with Git LFS
+# (run `git lfs install` first), then replace the matching "binary" lines above with:
+#   *.gds     filter=lfs diff=lfs merge=lfs -text
+#   *.gds.gz  filter=lfs diff=lfs merge=lfs -text
+#   *.spef.gz filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,5 @@
+# key value   (written by written at the end of each stage)
+area_total_um2 2175720.0943
+area_macro_um2 1444241.7223
+area_stdcell_um2 731478.372001
+instances 22590

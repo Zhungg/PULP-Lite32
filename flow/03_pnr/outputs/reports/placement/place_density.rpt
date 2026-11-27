@@ -1,0 +1,6 @@
+**WARN: (IMPSP-9005):	The command 'queryPlaceDensity' is obsolete.  To check the density of each constraint, use the 'checkFPlan -reportUtil' command.
+Average module density = 0.081.
+Density for the design = 0.081.
+       = stdcell_area 134718 sites (35835 um^2) / alloc_area 1671515 sites (444623 um^2).
+Pin Density = 0.009459.
+            = total # of pins 76009 / total area 8035767.

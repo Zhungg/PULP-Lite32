@@ -1,0 +1,5 @@
+NetName                                 vlPeak      vlView              vhPeak      vhView              
+#
+lp_riscv/place_opt_net_FE_OFN744_data_wdata_o_11  0.17005  wc_analysis_view -0.0209  wc_analysis_view
+
+Total number of glitch violations: 1

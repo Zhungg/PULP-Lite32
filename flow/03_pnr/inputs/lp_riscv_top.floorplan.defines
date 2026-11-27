@@ -1,0 +1,56 @@
+# Experiment parameters
+source $design(inputs_dir)/$design(TOPLEVEL).tuning -quiet
+
+# Macro rows (8 OpenRAM macros: 4 at the bottom, 4 at the top, standard cells in between)
+set design(macro_gap)            $tuning(macro_gap) ; # spacing between macros and to the core edge (um) - fits halo + block rings
+set design(std_cell_band_height) $tuning(std_cell_band_height) ; # height of the standard cell area between the macro rows (um)
+if {$design(FULLCHIP_OR_MACRO) == "FULLCHIP"} {set tuning(core_to_die) $tuning(io_core_to_die)}
+set design(core_to_die)          $tuning(core_to_die) ; # core to die margin on every side (um); FULLCHIP uses tuning(io_core_to_die) for the pad ring
+
+# Floorplan definition - for create_floorplan command
+set design(floorplan_ratio) 0.9  ; # Aspect ratio of the floorplan
+set design(floorplan_utilization) 0.5   ; # Target utilization of the floorplan
+set design(floorplan_space_to_core) "10 10 10 10" ; # Spacing between the macro/IO edge to the core
+        # Note that this should be passed as four arguments and not a list,
+		# Therefore, use the expand list {*} operator!
+
+# Rings around the fullchip/macro core - for add_rings command
+set design(core_ring_nets) "$design(digital_gnd) $design(digital_vdd)"
+#   Only routing layers - the FreePDK45 tech LEF also has poly/active and cut layers
+set M1_db [lindex [get_db layers -if {.type == routing}] 0]
+set M2_db [lindex [get_db layers -if {.type == routing}] 1]
+set M3_db [lindex [get_db layers -if {.type == routing}] 2]
+set design(core_ring_width) [expr $tuning(core_ring_width_mult)*[get_db $M3_db .min_width]];
+set design(core_ring_spacing) [expr $tuning(core_ring_spacing_mult)*[get_db $M3_db .min_spacing]]; # 1.54um: LEF needs >= 1.5um between 7um wide rings (IMPPP-136)
+set design(core_ring_layers) "bottom [get_db $M3_db .name] top [get_db $M3_db .name] right [get_db $M2_db .name] left [get_db $M2_db .name]"
+
+# Power grid definition - to be used with add_stripes command
+set design(M2_stripes_width) [expr $tuning(m2_stripe_width_mult)*[get_db $M2_db .min_width]]
+set design(M2_stripes_spacing) [expr $tuning(m2_stripe_spacing_mult)*[get_db $M2_db .min_spacing]]; # 0.56um: LEF needs >= 0.5um between 0.7um wide stripes (IMPPP-136)
+set design(M2_stripes_interval) [expr $tuning(m2_stripe_interval_mult)*[get_db $M2_db .min_spacing]];
+set design(M2_stripes_from_left) [expr $tuning(m2_stripe_offset_mult)*[get_db $M2_db .min_spacing]];
+set design(M2_stripe_nets) "$design(digital_gnd) $design(digital_vdd)"
+
+# Special procedure to ensure no standard cells are placed underneath M2 stripes
+proc add_m2_stripe_blockage {} {
+    global design
+    # Add M2 routing blockages arround vertical power stripes to prevent M2 routing DRCs near them:
+    deselect_obj -all
+    set m1_name [get_db [lindex [get_db layers -if {.type == routing}] 0] .name]
+    set m2_name [get_db [lindex [get_db layers -if {.type == routing}] 1] .name]
+    select_routes -shapes stripe -layer $m2_name -nets $design(M2_stripe_nets)
+    foreach stripe [get_db selected] {
+        create_route_blockage -name M2_pwr_stripe_route_blk \
+	    -layers "$m1_name $m2_name" \
+	    -spacing [expr 2*[get_db [lindex [get_db layers -if {.type == routing}] 1] .min_spacing]] \
+	    -area [get_db $stripe .rect]
+    }
+    deselect_routes
+}
+
+# Procedure to remove the blockage to enable fillers to be placed.
+proc delete_m2_stripe_blockage {} {
+    deselect_obj -all
+    select_obj [get_db route_blockages -if {.name == M2_pwr_stripe_route_blk}]  
+    delete_selected_from_floorplan
+}

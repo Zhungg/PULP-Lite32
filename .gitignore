@@ -1,0 +1,35 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*~
+~$*
+*.swp
+
+# Backups and temporary files
+*.bak
+*.old
+*.pre_*
+*.tmp
+
+# Tool restart databases and scratch areas
+dbs/
+workspace/
+work/
+INCA_libs/
+xcelium.d/
+.simvision/
+*.wlf
+*.shm/
+*.key
+
+# Tool metric dumps (binary)
+.metrics
+
+# Full tool logs (uncomment to keep only the filtered ones under outputs/logs)
+# *.log
+
+# Large binary artifacts (included by default; uncomment for a lean clone)
+# *.gds
+# *.gds.gz
+# *.spef
+# *.spef.gz

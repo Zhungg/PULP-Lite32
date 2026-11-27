@@ -1,0 +1,26 @@
+# Parameters that change between experiments.
+# Sourced by lp_riscv_top.floorplan.defines and innovus.tcl.
+# Override one value without editing this file:   TUNE_<name>=<value> bash ../scripts/run_innovus.sh ...
+#   example: TUNE_block_ring_spacing=2.0 TUNE_macro_gap=40
+set tuning(macro_gap)               30.0 ; # um, macro to macro and macro to core edge (must fit halo + block rings)
+set tuning(std_cell_band_height)    300.0 ; # um, standard cell band between the two macro rows
+set tuning(io_core_to_die)          160.0 ; # um, core to die margin in the FULLCHIP flow: pad depth 100 + room for the core ring
+set tuning(core_to_die)             20.0 ; # um, core to die margin on every side
+set tuning(place_halo)              15   ; # um, placement halo around every macro
+set tuning(block_ring_width)        3    ; # um, rings around every macro
+set tuning(block_ring_spacing)      1.6  ; # um, LEF needs >= 1.5 for 3 um wide wires (IMPPP-136)
+set tuning(core_ring_width_mult)    100  ; # x metal3 min_width
+set tuning(core_ring_spacing_mult)  22   ; # x metal3 min_spacing, LEF needs >= 1.5 um for 7 um wide wires (IMPPP-136)
+set tuning(m2_stripe_width_mult)    10   ; # x metal2 min_width
+set tuning(m2_stripe_spacing_mult)  8    ; # x metal2 min_spacing, LEF needs >= 0.5 um for 0.7 um wide wires (IMPPP-136)
+set tuning(m2_stripe_interval_mult) 200  ; # x metal2 min_spacing, set to set distance
+set tuning(m2_stripe_offset_mult)   50   ; # x metal2 min_spacing, first stripe from the left
+set tuning(block_ring_offset)        1.6  ; # um, macro edge to block ring (macro metal2 OBS starts 0.14 inside the edge, LEF needs >= 1.5 to a 3 um wide wire)
+set tuning(block_pin_layer_range) "4 4" ; # route_special -block_pin: macro pin layers that get connected (low, high)
+set tuning(place_global_cong_effort) auto ; # low|medium|high|auto
+
+foreach tuning_name [array names tuning] {
+    if {[info exists ::env(TUNE_$tuning_name)] && $::env(TUNE_$tuning_name) ne ""} {
+        set tuning($tuning_name) $::env(TUNE_$tuning_name)
+    }
+}
